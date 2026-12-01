@@ -112,10 +112,15 @@ function initAccordions() {
 
   const toggleAllBtn = document.getElementById('accordionToggleAll');
 
-  function openPanel(panel, trigger, animate = true) {
+  function openPanel(panel, trigger, animate = true, onStateChange = updateToggleAllState) {
     if (!panel || !trigger) return;
     trigger.setAttribute('aria-expanded', 'true');
     panel.removeAttribute('hidden');
+
+    // Ensure reveal children inside opened panels become visible immediately
+    panel.querySelectorAll('.reveal:not(.active)').forEach(el => {
+      el.classList.add('active');
+    });
 
     const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
@@ -129,10 +134,10 @@ function initAccordions() {
       });
     }
 
-    updateToggleAllState();
+    if (typeof onStateChange === 'function') onStateChange();
   }
 
-  function closePanel(panel, trigger, animate = true) {
+  function closePanel(panel, trigger, animate = true, onStateChange = updateToggleAllState) {
     if (!panel || !trigger) return;
     trigger.setAttribute('aria-expanded', 'false');
 
@@ -160,15 +165,15 @@ function initAccordions() {
       }, 350);
     }
 
-    updateToggleAllState();
+    if (typeof onStateChange === 'function') onStateChange();
   }
 
-  function toggleSection(trigger, panel) {
+  function toggleSection(trigger, panel, onStateChange = updateToggleAllState) {
     const isExpanded = trigger.getAttribute('aria-expanded') === 'true';
     if (isExpanded) {
-      closePanel(panel, trigger, true);
+      closePanel(panel, trigger, true, onStateChange);
     } else {
-      openPanel(panel, trigger, true);
+      openPanel(panel, trigger, true, onStateChange);
     }
   }
 
@@ -207,6 +212,26 @@ function initAccordions() {
       if (e.key === 'Enter' || e.key === ' ') {
         e.preventDefault();
         toggleSection(trigger, panel);
+      }
+    });
+  });
+
+  // Inner accordion triggers (e.g., collapsible bullet lists inside cards)
+  document.querySelectorAll('[data-inner-accordion]').forEach(trigger => {
+    const panelId = trigger.getAttribute('aria-controls');
+    const panel = panelId ? document.getElementById(panelId) : null;
+    if (!panel) return;
+
+    closePanel(panel, trigger, false, null);
+
+    trigger.addEventListener('click', () => {
+      toggleSection(trigger, panel, null);
+    });
+
+    trigger.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter' || e.key === ' ') {
+        e.preventDefault();
+        toggleSection(trigger, panel, null);
       }
     });
   });

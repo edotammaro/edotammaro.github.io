@@ -1,0 +1,305 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Confidential Execution with Intel SGX &amp; Gramine | Edoardo Tammaro</title>
+
+  <!-- SEO & Meta -->
+  <meta name="description"
+    content="Case study: Running an unmodified C application inside an Intel SGX enclave with Gramine LibOS, OSSEC integrity monitoring, and Azure Attestation (MAA).">
+  <meta name="author" content="Edoardo Tammaro">
+  <meta name="robots" content="index, follow">
+
+  <!-- Open Graph / Social -->
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://edotammaro.github.io/projects/sgx-gramine.html">
+  <meta property="og:title" content="Confidential Execution with Intel SGX &amp; Gramine | Edoardo Tammaro">
+  <meta property="og:description"
+    content="Protecting data in use with Intel SGX enclaves, Gramine LibOS, OSSEC real-time monitoring, and Azure MAA remote attestation.">
+  <meta property="og:image" content="../assets/favicon.svg">
+
+  <!-- Favicon -->
+  <link rel="icon" type="image/svg+xml" href="../assets/favicon.svg">
+  <link rel="alternate icon" href="../assets/favicon.svg">
+
+  <!-- Google Fonts Preconnect -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500;600;700&family=Inter:wght@300;400;500;600;700&display=swap"
+    rel="stylesheet">
+
+  <!-- Shared Stylesheet -->
+  <link rel="stylesheet" href="../css/style.css?v=2.4">
+</head>
+
+<body id="top">
+  <div class="cyber-scanlines" aria-hidden="true"></div>
+  <div class="cyber-grid" aria-hidden="true"></div>
+
+  <!-- Header & Navigation -->
+  <header class="site-header" id="header">
+    <div class="container nav-container">
+      <a href="../index.html#hero" class="nav-logo" aria-label="Edoardo Tammaro Homepage">
+        <span class="prompt-arrow">&gt;</span> edoardo<span class="blink">_</span>
+      </a>
+
+      <nav class="nav-menu" id="navMenu" aria-label="Primary Navigation">
+        <ul class="nav-list">
+          <li><a href="../index.html#about" class="nav-link"><span class="nav-idx">01.</span>About</a></li>
+          <li><a href="../index.html#education" class="nav-link"><span class="nav-idx">02.</span>Education</a></li>
+          <li><a href="../index.html#experience" class="nav-link"><span class="nav-idx">03.</span>Experience</a></li>
+          <li><a href="../index.html#projects" class="nav-link active"><span class="nav-idx">04.</span>Projects</a></li>
+          <li><a href="../index.html#skills" class="nav-link"><span class="nav-idx">05.</span>Skills</a></li>
+          <li><a href="../index.html#contact" class="nav-link"><span class="nav-idx">06.</span>Contact</a></li>
+        </ul>
+      </nav>
+
+      <div class="nav-actions">
+        <button id="themeToggle" class="theme-toggle" aria-label="Toggle visual theme" title="Toggle theme">
+          <span class="theme-icon" aria-hidden="true">🌙</span>
+        </button>
+        <button class="nav-toggle" id="navToggle" aria-label="Open menu" aria-expanded="false" aria-controls="navMenu">
+          <span class="hamburger-bar"></span>
+          <span class="hamburger-bar"></span>
+          <span class="hamburger-bar"></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="case-study-main">
+    <div class="container case-study-container">
+      <a href="../index.html#projects" class="back-link">&larr; Back to projects</a>
+
+      <header class="case-study-hero reveal">
+        <p class="case-study-context">University exam project, "Operating Systems and Cloud Security".</p>
+        <h1 class="case-study-title">Confidential Execution with Intel SGX &amp; Gramine</h1>
+        <p class="case-study-subtitle">
+          Runs an existing C application inside an Intel SGX enclave without rewriting it, using the Gramine LibOS, with
+          OSSEC monitoring and remote attestation via Azure Attestation (MAA) before releasing a secret.
+        </p>
+        <div class="case-study-tags">
+          <span class="tag">Intel SGX</span>
+          <span class="tag">Gramine</span>
+          <span class="tag">Azure Attestation</span>
+          <span class="tag">OSSEC</span>
+          <span class="tag">C</span>
+          <span class="tag">Python</span>
+          <span class="tag">Linux</span>
+        </div>
+      </header>
+
+      <section class="case-study-section reveal">
+        <h2>Overview</h2>
+        <p>
+          The objective of this project is to <strong>protect data in use</strong> by running an existing C application
+          inside an <strong>Intel SGX enclave</strong> without rewriting its source code against the Intel SGX SDK,
+          leveraging the <strong>Gramine library OS (LibOS)</strong>.
+        </p>
+        <p>
+          To provide end-to-end defense in depth, the system pairs hardware memory isolation and confinement with
+          host-level file integrity monitoring (OSSEC) for pre-launch manifest protection and cloud-backed ECDSA/DCAP
+          remote attestation via Microsoft Azure Attestation (MAA) before releasing sensitive secrets.
+        </p>
+      </section>
+
+      <section class="case-study-section reveal">
+        <h2>Approach</h2>
+        <p>
+          The project progresses across four structured stages: isolating an unmodified C binary under
+          <code>gramine-direct</code>, analyzing Intel SGX architectural primitives, guarding pre-launch configuration
+          files with OSSEC, and executing real SGX hardware attestation on an Azure confidential VM.
+        </p>
+
+        <!-- Visual 1: Attestation Chain Flow Diagram -->
+        <div class="flow-diagram-wrap">
+          <div class="flow-diagram-label">Remote Attestation &amp; Provisioning Chain</div>
+          <div class="flow-diagram" role="img"
+            aria-label="Attestation flow: Enclave to DCAP quote to Azure MAA to signed JWT to Python provisioner to trust decision to secret released or denied">
+            <span class="flow-step">Enclave</span>
+            <span class="flow-arrow" aria-hidden="true">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg>
+            </span>
+            <span class="flow-step">DCAP quote</span>
+            <span class="flow-arrow" aria-hidden="true">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg>
+            </span>
+            <span class="flow-step">Azure MAA</span>
+            <span class="flow-arrow" aria-hidden="true">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg>
+            </span>
+            <span class="flow-step">signed JWT</span>
+            <span class="flow-arrow" aria-hidden="true">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg>
+            </span>
+            <span class="flow-step">Python provisioner</span>
+            <span class="flow-arrow" aria-hidden="true">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg>
+            </span>
+            <span class="flow-step">trust decision</span>
+            <span class="flow-arrow" aria-hidden="true">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg>
+            </span>
+            <span class="flow-step flow-step-outcome">secret released or denied</span>
+          </div>
+        </div>
+
+        <!-- Visual 2: Trust Decision Checklist -->
+        <div class="trust-checklist">
+          <div class="trust-checklist-title">Trust Decision Checklist (4 Required Conditions)</div>
+          <div class="trust-items">
+            <div class="trust-item">
+              <svg class="trust-check" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg>
+              <span>MAA signature is valid</span>
+            </div>
+            <div class="trust-item">
+              <svg class="trust-check" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg>
+              <span>MRENCLAVE matches expected measurement</span>
+            </div>
+            <div class="trust-item">
+              <svg class="trust-check" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg>
+              <span>Debug is disabled (<code>is-debuggable</code> false)</span>
+            </div>
+            <div class="trust-item">
+              <svg class="trust-check" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg>
+              <span>SVN is sufficient</span>
+            </div>
+          </div>
+          <p class="trust-fail-note">
+            Policy enforcement check: with <code>DEBUG_ENCLAVE=True</code>, the trust decision fails and the secret is denied.
+          </p>
+        </div>
+      </section>
+
+      <section class="case-study-section reveal">
+        <h2>Architecture &amp; Implementation</h2>
+        <div class="timeline case-stepper">
+          <!-- Block 1 -->
+          <article class="timeline-item">
+            <div class="timeline-marker" aria-hidden="true"></div>
+            <div class="timeline-content">
+              <div class="timeline-meta">
+                <span class="timeline-date">Block 1</span>
+                <span class="badge badge-accent">LibOS Isolation</span>
+              </div>
+              <h3 class="timeline-title">Native vs gramine-direct</h3>
+              <p class="timeline-desc">
+                Comparison between native execution and <code>gramine-direct</code>: virtualized PID/UID, filesystem
+                strictly confined by the Gramine manifest, sensitive host files such as <code>/etc/shadow</code> hidden
+                from the application, and <code>SECRET_KEY</code> injected through the manifest environment.
+              </p>
+            </div>
+          </article>
+
+          <!-- Block 2 -->
+          <article class="timeline-item">
+            <div class="timeline-marker" aria-hidden="true"></div>
+            <div class="timeline-content">
+              <div class="timeline-meta">
+                <span class="timeline-date">Block 2</span>
+                <span class="badge badge-accent">Hardware Foundations</span>
+              </div>
+              <h3 class="timeline-title">SGX Theory &amp; Attestation Schemes</h3>
+              <p class="timeline-desc">
+                Architectural analysis of Enclave Page Cache (EPC), Memory Encryption Engine (MEE), enclave identity
+                measurements (<code>MRENCLAVE</code> vs <code>MRSIGNER</code>), Trusted Computing Base (TCB), hardware
+                quotes, and attestation models comparing EPID with ECDSA/DCAP.
+              </p>
+            </div>
+          </article>
+
+          <!-- Block 3 -->
+          <article class="timeline-item">
+            <div class="timeline-marker" aria-hidden="true"></div>
+            <div class="timeline-content">
+              <div class="timeline-meta">
+                <span class="timeline-date">Block 3</span>
+                <span class="badge badge-accent">Defense in Depth</span>
+              </div>
+              <h3 class="timeline-title">OSSEC Monitoring</h3>
+              <p class="timeline-desc">
+                Configured OSSEC Syscheck with real-time file integrity monitoring and a custom rule (<strong>ID
+                  100002, level 10</strong>) that raises alerts on modifications to <code>.manifest</code> files,
+                verified via simulated manifest tampering. This protects the pre-launch window that SGX cannot observe
+                directly.
+              </p>
+            </div>
+          </article>
+
+          <!-- Block 4 -->
+          <article class="timeline-item">
+            <div class="timeline-marker" aria-hidden="true"></div>
+            <div class="timeline-content">
+              <div class="timeline-meta">
+                <span class="timeline-date">Block 4</span>
+                <span class="badge badge-accent">Azure Confidential VM</span>
+              </div>
+              <h3 class="timeline-title">Real SGX Hardware &amp; Azure MAA</h3>
+              <p class="timeline-desc">
+                Built and signed the enclave with <code>gramine-sgx</code> (computing <code>MRENCLAVE</code>),
+                generated a <strong>4734-byte DCAP quote</strong>, performed remote attestation against Microsoft Azure
+                Attestation (MAA), and decoded the returned JWT claims (<code>x-ms-sgx-mrenclave</code>,
+                <code>mrsigner</code>, <code>svn</code>, <code>is-debuggable</code>) in a Python provisioner. The secret
+                is released only when all four trust checks pass; with <code>DEBUG_ENCLAVE=True</code>, access is denied.
+              </p>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <section class="case-study-section reveal">
+        <h2>Limitations &amp; Next Steps</h2>
+        <div class="limitations-box" role="note" aria-label="Limitations and next steps">
+          <div class="limitations-title">Limitations &amp; Future Evolution</div>
+          <p>
+            In the current setup, the secret is injected in the manifest only for testing, and <code>sgx.debug</code>
+            is used only for the demo. A natural next step is encrypted secret provisioning bound to an ephemeral public
+            key embedded inside the enclave quote's <code>report_data</code> field.
+          </p>
+        </div>
+      </section>
+
+      <section class="case-study-section reveal">
+        <h2>Tech Stack</h2>
+        <div class="case-study-tags">
+          <span class="chip chip-primary">C</span>
+          <span class="chip chip-primary">Gramine</span>
+          <span class="chip chip-primary">Intel SGX/DCAP</span>
+          <span class="chip chip-primary">Azure Attestation (MAA)</span>
+          <span class="chip">OSSEC</span>
+          <span class="chip">Python</span>
+          <span class="chip">Linux</span>
+        </div>
+      </section>
+
+      <section class="case-study-section reveal">
+        <h2>Links</h2>
+        <div class="case-study-links">
+          <a href="https://github.com/edotammaro/sgx-gramine-confidential-processing" target="_blank" rel="noopener noreferrer"
+            class="btn btn-primary">View Repository &rarr;</a>
+          <a href="../index.html#projects" class="btn btn-outline">&larr; Back to projects</a>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-container">
+      <div class="footer-left">
+        <p class="footer-copy">&copy; 2026 Edoardo Tammaro. All rights reserved.</p>
+      </div>
+      <div class="footer-right">
+        <a href="#top" class="back-to-top" aria-label="Back to top">
+          <span class="top-icon">&uarr;</span> BACK TO TOP
+        </a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="../js/main.js?v=2.4"></script>
+</body>
+
+</html>

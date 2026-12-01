@@ -42,7 +42,7 @@
     rel="stylesheet">
 
   <!-- Stylesheet -->
-  <link rel="stylesheet" href="css/style.css?v=2.2">
+  <link rel="stylesheet" href="css/style.css?v=2.4">
 </head>
 
 <body>
@@ -325,7 +325,52 @@
 
         <div class="accordion-panel" id="experiencePanel" role="region" aria-labelledby="experienceTrigger" hidden>
           <div class="accordion-content">
-            <div class="experience-card reveal">
+            <div class="experience-list">
+              <div class="experience-card reveal">
+                <div class="exp-header">
+                  <div class="exp-title-group">
+                    <h3 class="exp-role">Academic Internship – SAR Remote Sensing</h3>
+                    <h4 class="exp-company">Telecommunications and Image Processing Laboratory, University of Naples "Parthenope"</h4>
+                  </div>
+                  <div class="exp-period">
+                    <span class="badge badge-period">Feb 2026 – Jul 2026</span>
+                  </div>
+                </div>
+                <p class="exp-summary">
+                  Internship focused on learning and applying SAR (Synthetic Aperture Radar) remote sensing techniques to monitor ground deformation, integrating the open-source tools SNAP and StaMPS to generate deformation velocity maps and displacement time series from Sentinel-1 satellite imagery.
+                </p>
+                <div class="exp-details-accordion">
+                  <button type="button" class="inner-accordion-trigger" id="internshipBulletsTrigger" aria-expanded="false" aria-controls="internshipBulletsPanel" data-inner-accordion>
+                    <span>Key activities &amp; case studies</span>
+                    <span class="inner-accordion-chevron" aria-hidden="true">
+                      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                        <polyline points="6 9 12 15 18 9"></polyline>
+                      </svg>
+                    </span>
+                  </button>
+                  <div class="accordion-panel inner-accordion-panel" id="internshipBulletsPanel" role="region" aria-labelledby="internshipBulletsTrigger" hidden>
+                    <div class="accordion-content inner-accordion-content">
+                      <ul class="cyber-list exp-bullets">
+                        <li>Progressed from the fundamentals of Differential SAR Interferometry (DInSAR) to autonomously managing the full processing chain on real areas of interest, with attention to computational optimization.</li>
+                        <li>Applied the Persistent Scatterers InSAR (PS-InSAR) technique implemented in StaMPS to identify radar targets that stay stable over time (man-made structures, rock outcrops) and reconstruct their displacement history, overcoming the temporal decorrelation that limits traditional interferometric methods.</li>
+                        <li>Worked on real datasets, handling large data volumes, choosing processing parameters and interpreting results from a geophysical perspective.</li>
+                        <li>Carried out two case studies on geologically distinct areas: Mexico City, one of the fastest-subsiding urban areas in the world, and the Campania coast, where subsidence from the compaction of pyroclastic and alluvial deposits overlaps with the active volcanic dynamics of the Campi Flegrei.</li>
+                        <li>Gained hands-on skills across the whole SAR chain, from raw Sentinel-1 data to geophysical interpretation, and learned to separate real geophysical signal from processing artifacts by evaluating how parameter choices affect the final output.</li>
+                      </ul>
+                    </div>
+                  </div>
+                </div>
+                <div class="exp-tags">
+                  <span class="tag">SAR</span>
+                  <span class="tag">DInSAR</span>
+                  <span class="tag">PS-InSAR</span>
+                  <span class="tag">Sentinel-1</span>
+                  <span class="tag">SNAP</span>
+                  <span class="tag">StaMPS</span>
+                </div>
+              </div>
+
+              <div class="experience-card reveal">
           <div class="exp-header">
             <div>
               <h3 class="exp-role">Web Application Developer</h3>
@@ -354,6 +399,7 @@
             <span class="tag">Role-Based Access</span>
             <span class="tag">HealthTech</span>
           </div>
+              </div>
             </div>
           </div>
         </div>
@@ -495,7 +541,86 @@
             </div>
           </article>
 
-          <!-- Project 4: More coming soon -->
+          <!-- Project 4: Password Strength Classification with Machine Learning -->
+          <article class="project-card reveal">
+            <div class="project-card-header">
+              <div class="project-type-indicator">
+                <span class="folder-icon">&#129302;</span>
+                <span class="project-type">University exam project, "AI for Cyber Security"</span>
+              </div>
+              <div class="project-links">
+                <a href="https://github.com/edotammaro/AI4CS" target="_blank" rel="noopener noreferrer"
+                  class="icon-link" aria-label="GitHub Repository for Password Strength Classification">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                    <path
+                      d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z" />
+                  </svg>
+                </a>
+              </div>
+            </div>
+            <h3 class="project-title">Password Strength Classification with Machine Learning</h3>
+            <p class="project-sub">University exam project, "AI for Cyber Security".</p>
+            <p class="project-desc">
+              Classifies passwords into 5 strength levels using 13 hand-engineered features (Shannon entropy, charset size,
+              character ratios, weak-pattern detection). Compared 4 models on 1M passwords; best: Random Forest,
+              weighted F1 ≈ 0.945.
+            </p>
+            <div class="project-tags">
+              <span class="tag">Python</span>
+              <span class="tag">scikit-learn</span>
+              <span class="tag">Machine Learning</span>
+              <span class="tag">Feature Engineering</span>
+              <span class="tag">Cybersecurity</span>
+            </div>
+            <div class="project-footer">
+              <a href="projects/password-strength.html" class="btn btn-sm btn-primary">Case Study &rarr;</a>
+              <a href="https://github.com/edotammaro/AI4CS" target="_blank" rel="noopener noreferrer"
+                class="btn btn-sm btn-outline">Repository</a>
+              <a href="https://github.com/Infinitode/PWLDS" target="_blank" rel="noopener noreferrer"
+                class="btn btn-sm btn-outline">Dataset (PWLDS)</a>
+            </div>
+          </article>
+
+          <!-- Project 5: Confidential Execution with Intel SGX & Gramine -->
+          <article class="project-card reveal">
+            <div class="project-card-header">
+              <div class="project-type-indicator">
+                <span class="folder-icon">&#128274;</span>
+                <span class="project-type">University exam project, "Operating Systems and Cloud Security"</span>
+              </div>
+              <div class="project-links">
+                <a href="https://github.com/edotammaro/sgx-gramine-confidential-processing" target="_blank" rel="noopener noreferrer"
+                  class="icon-link" aria-label="GitHub Repository for Confidential Execution with Intel SGX &amp; Gramine">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                    <path
+                      d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z" />
+                  </svg>
+                </a>
+              </div>
+            </div>
+            <h3 class="project-title">Confidential Execution with Intel SGX &amp; Gramine</h3>
+            <p class="project-sub">University exam project, "Operating Systems and Cloud Security".</p>
+            <p class="project-desc">
+              Runs an existing C application inside an Intel SGX enclave without rewriting it, using the Gramine LibOS,
+              with OSSEC monitoring and remote attestation via Azure Attestation (MAA) before releasing a secret.
+            </p>
+            <div class="project-tags">
+              <span class="tag">Intel SGX</span>
+              <span class="tag">Gramine</span>
+              <span class="tag">Azure Attestation</span>
+              <span class="tag">OSSEC</span>
+              <span class="tag">C</span>
+              <span class="tag">Python</span>
+              <span class="tag">Linux</span>
+            </div>
+            <div class="project-footer">
+              <a href="projects/sgx-gramine.html" class="btn btn-sm btn-primary">Case Study &rarr;</a>
+              <a href="https://github.com/edotammaro/sgx-gramine-confidential-processing" target="_blank" rel="noopener noreferrer"
+                class="btn btn-sm btn-outline">Repository</a>
+            </div>
+          </article>
+
+          <!-- Project 6: More coming soon -->
           <article class="project-card project-card-more reveal">
             <div class="project-card-header">
               <div class="project-type-indicator">
@@ -781,7 +906,7 @@
   </footer>
 
   <!-- Scripts -->
-  <script src="js/main.js?v=2.2"></script>
+  <script src="js/main.js?v=2.4"></script>
 </body>
 
 </html>
